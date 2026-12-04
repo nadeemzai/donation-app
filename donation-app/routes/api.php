@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\AppConfigController;
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BloodDonorController;
 use App\Http\Controllers\Api\V1\CatalogController;
 use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\DeviceController;
@@ -77,6 +78,9 @@ Route::prefix('v1')->name('api.v1.')->middleware('throttle:api')->group(function
         Route::post('me/recurring-plans', [PledgeController::class, 'store'])->middleware('throttle:api-donate')->name('me.recurring-plans.store');
         Route::get('me/recurring-plans/{plan}', [PledgeController::class, 'show'])->whereNumber('plan')->name('me.recurring-plans.show');
         Route::patch('me/recurring-plans/{plan}', [PledgeController::class, 'update'])->whereNumber('plan')->name('me.recurring-plans.update');
+        Route::get('me/blood-donor', [BloodDonorController::class, 'show'])->name('me.blood-donor.show');
+        Route::put('me/blood-donor', [BloodDonorController::class, 'save'])->middleware('throttle:api-donate')->name('me.blood-donor.save');
+        Route::delete('me/blood-donor', [BloodDonorController::class, 'withdraw'])->name('me.blood-donor.withdraw');
         Route::post('devices', [DeviceController::class, 'store'])->name('devices.store');
         Route::delete('devices', [DeviceController::class, 'destroy'])->name('devices.destroy');
     });

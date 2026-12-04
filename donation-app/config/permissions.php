@@ -48,6 +48,7 @@ return [
         'reports' => ['F', 'VE', 'VE', 'V', 'V', 'VE', 'VE'], // reports & dashboard (Week 11: managers, finance, trustees, auditors export)
         'cms' => ['F', 'C', '-', 'C', '-', '-', '-'],
         'audit_log' => ['V', 'V', '-', '-', '-', 'V', 'V'],
+        'blood' => ['F', 'C', '-', '-', 'V', '-', '-'], // blood donor register — health data, a few roles only
     ],
 
 ];

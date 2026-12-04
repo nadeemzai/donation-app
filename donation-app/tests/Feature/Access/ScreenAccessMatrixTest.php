@@ -30,6 +30,8 @@ function adminScreens(): array
         'settlements' => ['/admin/settlements', 'ledger', 'view_any'],
         'settlements import' => ['/admin/settlements/create', 'ledger', 'create'],
         'reports' => ['/admin/reports', 'reports', 'view_any'],
+        'blood donors' => ['/admin/blood-donors', 'blood', 'view_any'],
+        'blood donors create' => ['/admin/blood-donors/create', 'blood', 'create'],
         'payments' => ['/admin/payments', 'donations', 'view_any'],
         'proof queue' => ['/admin/proof-queue', 'proof_verification', 'view_any'],
         'message templates' => ['/admin/message-templates', 'cms', 'view_any'],
