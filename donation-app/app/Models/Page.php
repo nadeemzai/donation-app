@@ -41,7 +41,7 @@ class Page extends Model
     public const RESERVED_SLUGS = [
         'admin', 'api', 'livewire', 'up', 'storage', 'build', 'images', 'fonts', 'css', 'js', 'vendor', 'filament',
         'payments', 'my-donations', 'donate', 'zakat', 'campaigns', 'projects', 'qurbani', 'lang', 'ways-to-give', 'contact-message',
-        'login', 'logout', 'register', 'home', 'sitemap', 'robots',
+        'login', 'logout', 'register', 'home', 'sitemap', 'robots', 'blood-donors',
     ];
 
     /** lowercase-words-with-dashes */

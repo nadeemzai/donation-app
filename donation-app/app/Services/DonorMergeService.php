@@ -130,6 +130,15 @@ class DonorMergeService
             ->where('donor_id', $duplicate->getKey())
             ->update(['donor_id' => $survivor->getKey(), 'updated_at' => now()]);
 
+        // Blood donor register: the registration follows the donor, unless the survivor is
+        // registered too — then the survivor's (own, newer consent) is kept.
+        $survivorRegistered = DB::table('blood_donors')->where('donor_id', $survivor->getKey())->exists();
+        if ($survivorRegistered) {
+            DB::table('blood_donors')->where('donor_id', $duplicate->getKey())->delete();
+        } else {
+            DB::table('blood_donors')->where('donor_id', $duplicate->getKey())->update(['donor_id' => $survivor->getKey(), 'updated_at' => now()]);
+        }
+
         // Mobile app (Week 7): push tokens follow the donor; the duplicate's app logins end.
         DB::table('device_tokens')
             ->where('donor_id', $duplicate->getKey())

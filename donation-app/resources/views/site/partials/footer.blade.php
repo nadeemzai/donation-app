@@ -20,6 +20,7 @@
                 <li><a class="hover:text-white" href="{{ route('campaigns.index') }}">{{ __('Campaigns') }}</a></li>
                 <li><a class="hover:text-white" href="{{ route('funds.index') }}">{{ __('Ways to give') }}</a></li>
                 @if (Route::has('zakat'))<li><a class="hover:text-white" href="{{ route('zakat') }}">{{ __('Zakat calculator') }}</a></li>@endif
+                <li><a class="hover:text-white" href="{{ route('blood-donors') }}">{{ __('Become a blood donor') }}</a></li>
             </ul>
             <p class="mt-6 text-xs text-white/60">{{ __('Pay with JazzCash, Easypaisa or bank transfer / Raast.') }}</p>
         </div>
