@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Payments\GatewayReturnController;
+use App\Http\Controllers\Site\BloodDonorController;
 use App\Http\Controllers\Site\CampaignController;
 use App\Http\Controllers\Site\ContactController;
 use App\Http\Controllers\Site\DonateController;
@@ -38,6 +39,7 @@ Route::get('ways-to-give', [FundController::class, 'index'])->name('funds.index'
 Route::get('ways-to-give/{code}', [FundController::class, 'show'])->where('code', '[A-Za-z0-9_-]{1,30}')->name('funds.show');
 
 // Zakat calculator (Week 6 Day 3). POST keeps the donor's figures out of URLs and logs.
+Route::get('blood-donors', [BloodDonorController::class, 'info'])->name('blood-donors');
 Route::get('zakat', [ZakatController::class, 'show'])->name('zakat');
 Route::post('zakat', [ZakatController::class, 'calculate'])->middleware('throttle:30,1')->name('zakat.calculate');
 
@@ -72,6 +74,9 @@ Route::prefix('my-donations')->name('donor.')->group(function (): void {
         Route::get('pledges/new', [DonorPledgeController::class, 'create'])->name('pledges.create');
         Route::post('pledges', [DonorPledgeController::class, 'store'])->middleware('throttle:10,1')->name('pledges.store');
         Route::patch('pledges/{plan}', [DonorPledgeController::class, 'update'])->whereNumber('plan')->middleware('throttle:20,1')->name('pledges.update');
+        Route::get('blood-donor', [BloodDonorController::class, 'show'])->name('blood.show');
+        Route::put('blood-donor', [BloodDonorController::class, 'save'])->middleware('throttle:10,1')->name('blood.save');
+        Route::delete('blood-donor', [BloodDonorController::class, 'withdraw'])->middleware('throttle:10,1')->name('blood.withdraw');
     });
 });
 

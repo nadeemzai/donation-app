@@ -107,6 +107,7 @@ F = full · C = create/edit · CE = create/edit + export · A = approve · V = v
 | Reports & dashboard | F | VE | VE | V | V | VE | VE |
 | CMS content | F | C | - | C | - | - | - |
 | Audit log | V | V | - | - | - | V | V |
+| Blood donor register (health data) | F | C | - | - | V | - | - |
 
 ### 3.2 Functional requirements
 Priority: Must (go-live) · Should (go-live if time allows) · Could (Phase 2).
@@ -126,6 +127,7 @@ Priority: Must (go-live) · Should (go-live if time allows) · Could (Phase 2).
 | FR-DNR-02 | Donor profile stores type (individual/corporate), CNIC/NTN (encrypted), city, communication preferences and opt-outs. | Must |
 | FR-DNR-03 | Staff can view a donor timeline: donations, receipts, pledges, messages sent. | Must |
 | FR-DNR-04 | Staff can merge duplicate donor records; all history moves to the surviving record. | Should |
+| FR-DNR-05 | Blood donor register (added after v1.0): a logged-in donor joins from the website or app with explicit consent (blood group, city, area, last donation, availability), can pause or leave (leaving deletes the blood details); Super Admin / Manager find donors of a group in a city who can give now (90 days since the last donation), record contacts and add donors who agreed in person; Field Officers view only. Blood groups never appear on the website, in exports or in the audit log. | Should |
 
 #### M03–M04 Funds & Campaigns
 | ID | Requirement | Priority |
